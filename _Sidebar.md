@@ -1,3 +1,5 @@
 * [Home](/int0x80/notes/wiki)
 * [Linux](/int0x80/notes/wiki/Linux)
   * [Encrypted LVM](/int0x80/notes/wiki/Linux:-Encrypted-LVM)
+* [Misc](/int0x80/notes/wiki/Misc)
+  * [Metasploit Over The Internet Behind NAT](/int0x80/notes/wiki/Metasploit-Over-The-Internet-Behind-NAT)
