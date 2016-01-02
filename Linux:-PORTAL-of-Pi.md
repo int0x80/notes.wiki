@@ -240,16 +240,18 @@ The normal facilities of an external display and HDMI cable may not be available
 
 ## Firewall
 
-One rule is needed in the `PREROUTING` chain on the Pi to accommodate new SSH connections from the operator device.  You could probably tighten this with source and destination address ranges if desired but it seems overly verbose.
+One rule is needed in the `PREROUTING` chain, and one rule is needed in the `INPUT` chain on the Pi to accommodate new SSH connections from the operator device.  You could probably tighten this with source and destination address ranges if desired but it seems overly verbose.
 
 ```
 -A PREROUTING -i eth0 -m conntrack --ctstate NEW -p tcp -m tcp --dport 22 -j REDIRECT --to-ports 22
+-A INPUT -i eth0 -m conntrack --ctstate NEW -p tcp -m tcp --dport 22 -j ACCEPT
 ```
 
-The above rule can be inserted into the build script just before the line `-A PREROUTING -i eth0 -p tcp -m tcp --tcp-flags FIN,SYN,RST,ACK SYN -j REDIRECT --to-ports 9040`.  To manually delete the rule, simply:
+The `PREROUTING` rule can be inserted into the build script just before the line `-A PREROUTING -i eth0 -p tcp -m tcp --tcp-flags FIN,SYN,RST,ACK SYN -j REDIRECT --to-ports 9040`.  The `INPUT` rule can be inserted into the build script just before the line `-A INPUT -m conntrack --ctstate RELATED,ESTABLISHED -j ACCEPT`.  To manually delete the rules, simply:
 
 ```
 # iptables -t nat -D PREROUTING -i eth0 -m conntrack --ctstate NEW -p tcp -m tcp --dport 22 -j REDIRECT --to-ports 22
+# iptables -D INPUT -i eth0 -m conntrack --ctstate NEW -p tcp -m tcp --dport 22 -j ACCEPT
 ```
 
 ## SSH
