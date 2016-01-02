@@ -221,24 +221,6 @@ Installing PORTAL on the Raspberry Pi is a breeze.  The only needed items are gi
 # ./build.sh
 ```
 
-# No HDMI, No Problem?
-```
-
-The last part is to setup and enable a systemd service file; mine is `/etc/systemd/system/newhostname.service`.
-
-```
-[Unit]
-Description=Set hostname at OS load
-
-[Service]
-ExecStart=/usr/local/bin/newhostname
-
-[Install]
-WantedBy=multi-user.target
-```
-
-Enable the service with `systemctl enable newhostname`.
-
 # PORTAL Install
 
 Installing PORTAL on the Raspberry Pi is a breeze.  The only needed items are git and an internet connection.
