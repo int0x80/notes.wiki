@@ -1,14 +1,14 @@
 # PORTAL of Pi++
 
-The **P**ersonal **O**nion **R**outer **T**o **A**ssure **L**iberty is designed to protect the user by isolating their computer behind a router that forces all traffic over the Tor network.  The [PORTAL of Pi](https://github.com/grugq/PORTALofPi) is a build script by [the grugq](https://twitter.com/thegrugq) to create a PORTAL with a Raspberry Pi using an Arch Linux install.
+The **P**ersonal **O**nion **R**outer **T**o **A**ssure **L**iberty is designed to protect the user by isolating their computer behind a router that forces all traffic over the Tor network.  The (PORTAL of Pi)[https://github.com/grugq/PORTALofPi] is a build script by (the grugq)[https://twitter.com/thegrugq] to create a PORTAL with a Raspberry Pi using an Arch Linux install.
 
-The scenario is that your attack device connects to the PORTAL via wired ethernet.  The PORTAL connects to the internet via USB device (WiFi adapter, 3G/4G modem, etc).  All traffic coming in on the wired ethernet port is forced into the Tor network as it departs the PORTAL headed for the internet.  This setup aims to protect you from [Tor information leaks](https://duckduckgo.com/?q=tor+information+leak).
+The scenario is that your attack device connects to the PORTAL via wired ethernet.  The PORTAL connects to the internet via USB device (WiFi adapter, 3G/4G modem, etc).  All traffic coming in on the wired ethernet port is forced into the Tor network as it departs the PORTAL headed for the internet.  This setup aims to protect you from (Tor information leaks)[https://duckduckgo.com/?q=tor+information+leak].
 
-This is a physical implementation of a [Tor middlebox](https://trac.torproject.org/projects/tor/wiki/doc/TransparentProxy); e.g. the [Tails](https://tails.boum.org/) project.  The problem with a virtualized middlebox is that once an operator (you) has been compromised via client-side exploit, an adversary can leverage a VM break out to then access the host OS and reveal the identity of the operator.  Identity disclosure of couse is in complete contradiction to the desired anonymity of using Tor.  The PORTAL as a standalone device continues to force all traffic through Tor, regardless of host OS compromise on the operator attack device.
+This is a physical implementation of a (Tor middlebox)[https://trac.torproject.org/projects/tor/wiki/doc/TransparentProxy]; e.g. the (Tails)[https://tails.boum.org/] project.  The problem with a virtualized middlebox is that once an operator (you) has been compromised via client-side exploit, an adversary can leverage a VM break out to then access the host OS and reveal the identity of the operator.  Identity disclosure of couse is in complete contradiction to the desired anonymity of using Tor.  The PORTAL as a standalone device continues to force all traffic through Tor, regardless of host OS compromise on the operator attack device.
 
 # Arch Install
 
-The Arch install is straightforward, hence this portion is essentially [copypasta](http://archlinuxarm.org/platforms/armv6/raspberry-pi).
+The Arch install is straightforward, hence this portion is essentially (copypasta)[http://archlinuxarm.org/platforms/armv6/raspberry-pi].
 
 ## Partition
 
@@ -105,6 +105,20 @@ network={
 }
 ```
 
+Here is a basic config file for `wpa_supplicant`.  I renamed the original `/etc/wpa_supplicant/wpa_supplicant.conf` and left this in its place.
+
+```
+update_config=1
+ctrl_interface=/var/run/wpa_supplicant
+ap_scan=1
+
+network={
+  ssid="Cafe WiFi"
+  #psk="Password123"
+  psk=6de652791b9f1582dff5d4e0ec495d008debe35b5915f231ce5041cefedd3d34
+}
+```
+
 All that's left is to start `wpa_supplicant` and collect an IP address.
 
 ```
@@ -161,7 +175,6 @@ Another old favorite of mine is to randomize MAC addresses before the device com
 
 ```
 # touch /etc/systemd/network/00-{eth,wlan}0.link
-
 ```
 
 Grab the MAC address for each interface; use `ifconfig` or `ip link show <interface>` if you're not sure.  Now edit each of the two new files to look like the following (replace *permanent MAC* with your interface's MAC):
