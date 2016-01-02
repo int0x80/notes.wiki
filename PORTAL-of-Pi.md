@@ -181,7 +181,7 @@ This is an optional step.  The PORTAL build script sets the hostname to `portal`
 
 Next I wrote a short script to generate a new hostname at `/usr/local/bin/newhostname`.
 
-```
+```bash
 #!/bin/bash
 # -----------------------------------------------------------
 # newhostname: generate a new hostname and set it using sed
@@ -209,17 +209,6 @@ WantedBy=multi-user.target
 ```
 
 Enable the service with `systemctl enable newhostname`.
-
-# PORTAL Install
-
-Installing PORTAL on the Raspberry Pi is a breeze.  The only needed items are git and an internet connection.
-
-```
-# pacman -S git
-# git clone https://github.com/grugq/PORTALofPi
-# cd PORTALofPi
-# ./build.sh
-```
 
 # PORTAL Install
 
