@@ -135,7 +135,7 @@ In this scenario, we've got a shell on both `porkchop` and `steak`, but they bot
 
 Our goal is to use our shell on `steak` to browse the rest of the internal infrastructure.
 
-**1.** From `porkchop`, reverse SSH tunnel to `chicken` with a listener on **1111**.
+**1.** From `porkchop`, reverse SSH tunnel to `chicken` with a listener on **1111**.  Note that SSH is listening on port **4444** on `porkchop`.
 
 ```
 sandwich@porkchop:~$ ssh -o StrictHostKeyChecking=no -o TCPKeepAlive=yes -p 22 -N -f -R 1111:localhost:4444 tuna@chicken.test.ssh
