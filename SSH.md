@@ -45,7 +45,7 @@ This is simple utilization of the `-D` flag in the ssh client.
 attackVM $ ssh -N -D 8282 tuna@chicken.test.ssh
 ```
 
-Configure the browser in `attackVM` to use a SOCKS proxy on `127.0.0.1:8282` since we selected **8282** for our SOCKS listener via `-D`.  Browse to steak and we'll see that our IP is now 192.168.1.244 meaning we've connected through `chicken`.
+Configure the browser in `attackVM` to use a SOCKS proxy on `127.0.0.1:8282` since we selected **8282** for our SOCKS listener via `-D`.  Browse to `steak` and we'll see that our IP is now 192.168.1.244 meaning we've connected through `chicken`.
 
 ```html
 attackVM $ curl --socks5 127.0.0.1:8282 http://steak.test.ssh/steak.php
@@ -78,7 +78,7 @@ The SSH connection is now established between `chicken` and `porkchop`.  Let's f
 attackVM $ ssh -N -L 127.0.0.1:44444:127.0.0.1:8484 tuna@chicken.test.ssh
 ```
 
-Here we've forwarded the SOCKS listener on port 8484 of `chicken` to our local port 44444.  Configure the browser in `attackVM` to use a SOCKS proxy on `127.0.0.1:44444` since we selected **44444** for forwarding our SOCKS listener via `-L`.  Browse to steak and we'll see that our IP is now 192.168.1.243 meaning we've connected through `porkchop`.
+Here we've forwarded the SOCKS listener on port 8484 of `chicken` to our local port 44444.  Configure the browser in `attackVM` to use a SOCKS proxy on `127.0.0.1:44444` since we selected **44444** for forwarding our SOCKS listener via `-L`.  Browse to `steak` and we'll see that our IP is now 192.168.1.243 meaning we've connected through `porkchop`.
 
 ```html
 attackVM $ curl --socks5 127.0.0.1:44444 http://steak.test.ssh/steak.php
