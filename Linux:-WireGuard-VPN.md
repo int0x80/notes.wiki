@@ -41,7 +41,6 @@ The final config looks like this.
 
 [Interface]
 PrivateKey = <base64 encoded private key string>
-
 ListenPort = 5555
 SaveConfig = false
 Address = 10.0.0.1/24
@@ -72,6 +71,30 @@ Allow the client to communicate out the internet.
 Specify the VPN server's IP address so the client knows where to connect. The port should correspond with `ListenPort` in the WireGuard configuration.
 
 * **Endpoint:** 1.2.3.4:5555
+
+## Configuration Updates
+
+Add the public keys from any clients into `/etc/wireguard/wg0.conf`. This is what my final config looks like.
+
+```
+# /etc/wireguard/wg0.conf
+
+[Interface]
+PrivateKey = <base64 encoded private key string>
+ListenPort = 5555
+SaveConfig = false
+Address = 10.0.0.1/24
+PostUp = iptables -A FORWARD -i wg0 -j ACCEPT; iptables -t nat -A POSTROUTING -o eth0 -j MASQUERADE
+PostDown = iptables -D FORWARD -i wg0 -j ACCEPT; iptables -t nat -D POSTROUTING -o eth0 -j MASQUERADE
+
+[Peer]
+PublicKey = <base64 encoded public key string of mobile client>
+AllowedIPs = 10.0.0.2/32
+
+[Peer]
+PublicKey = <base64 encoded public key string of mobile client>
+AllowedIPs = 10.0.0.4/32
+```
 
 ## DNS FTW
 
