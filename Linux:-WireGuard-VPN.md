@@ -72,3 +72,47 @@ Allow the client to communicate out the internet.
 Specify the VPN server's IP address so the client knows where to connect. The port should correspond with `ListenPort` in the WireGuard configuration.
 
 * **Endpoint:** 1.2.3.4:5555
+
+## DNS FTW
+
+Earlier there was mention of hosing our own DNS so that we could null-route undesirable domains. The DNS server in this case is unbound, and it needs to be seeded.
+
+```
+$ sudo apt install unbound unbound-host
+$ sudo wget -O /var/lib/unbound/root.hints https://www.internic.net/domain/named.cache
+```
+
+Next the zones need to be set for the blacklisted domains. I'm using the [aggregate from StevenBlack](https://github.com/StevenBlack/hosts).
+
+```bash
+$ sudo mv /etc/unbound/unbound.conf.d/ads.conf /etc/unbound/unbound.conf.d/ads.conf.$(date +%s) 2>/dev/null
+$ wget -q -O - https://raw.githubusercontent.com/StevenBlack/hosts/master/hosts | grep '^0.0.0.0 ' | while read entry; do
+  fqdn=$(echo "${entry}" | awk '{print $2}')
+  echo "local-zone: \"${fqdn}\" redirect" | sudo tee -a /etc/unbound/unbound.conf.d/ads.conf >/dev/null
+  echo "local-data: \"${fqdn} A 0.0.0.0\"" | sudo tee -a /etc/unbound/unbound.conf.d/ads.conf >/dev/null
+done
+```
+
+**Note:** You need the `ca-certificates` package, otherwise `wget` will bail from failing the cert check. Also:
+
+```
+$ wget -qO- https://raw.githubusercontent.com/StevenBlack/hosts/master/hosts | wc -l
+40056
+```
+
+:sob: :sob: :sob: :sob: :sob: :sob: :sob: :sob: :sob: :sob: :sob: :sob: :sob: :sob: :sob: 
+
+### Finishing Touches
+
+A few last items to finalize the DNS setup.
+
+```
+$ sudo chown -R unbound:unbound /var/lib/unbound
+$ sudo systemctl enable unbound
+$ sudo unbound-host -C /etc/unbound/unbound.conf -v ietf.org
+$ sudo systemctl restart unbound.service  # don't recall why I did this but it's in my history ¯\_(ツ)_/¯
+```
+
+## FIN
+
+I think that does it. Give a shout if this doesn't work. Obviously technology moves quickly so adapt relevant changes as necessary.
